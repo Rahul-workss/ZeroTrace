@@ -1,0 +1,9 @@
+// client/postcss.config.cjs
+module.exports = {
+  plugins: [
+    // the new Tailwind-postcss adapter (must be installed)
+    require('@tailwindcss/postcss'),
+    // autoprefixer for vendor prefixes
+    require('autoprefixer'),
+  ],
+};

@@ -1,0 +1,330 @@
+/* client/src/index.css
+   ZeroTrace — black + neon green hacker look
+   Includes: neon entry animation, crystal-shatter (expiring) animation,
+   accessible reduced-motion fallback.
+*/
+
+:root{
+  --zt-bg: #071012;         /* page background */
+  --zt-panel: #081018;      /* panel / card bg */
+  --zt-panel-2: #0b1620;    /* darker panels */
+  --zt-accent: #00ff7a;     /* neon green primary */
+  --zt-accent-2: #00db5e;   /* neon green secondary */
+  --zt-muted: #9fbfb0;
+  --zt-text: #e6ffee;
+  --zt-radius: 14px;
+  --zt-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  --zt-glow: 0 6px 26px rgba(0,255,122,0.06);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* base / reset */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--zt-bg), #040608 120%);
+  color: var(--zt-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* layout */
+.app {
+  display: flex;
+  min-height: 100vh;
+  gap: 20px;
+  padding: 28px;
+  align-items: stretch;
+}
+
+/* Sidebar (left vertical strip) */
+.sidebar {
+  width: 72px;
+  background: linear-gradient(180deg, #051018 0%, #06121a 100%);
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  box-shadow: var(--zt-shadow);
+}
+.logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--zt-accent-2), var(--zt-accent));
+  border-radius: 12px;
+  font-weight: 800;
+  color: #05201b;
+  letter-spacing: 0.8px;
+  box-shadow: 0 8px 18px rgba(0,255,122,0.14), inset 0 -4px 12px rgba(0,0,0,0.25);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.logo img { width: 36px; height: 36px; }
+.logo:hover { transform: translateY(-3px); }
+
+/* icon tiles */
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #04131a, #021018);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--zt-accent);
+  box-shadow: var(--zt-glow);
+  transition: transform .12s ease, background .12s ease;
+  cursor: pointer;
+}
+.icon-btn:hover { transform: translateY(-3px); background: linear-gradient(180deg,#052026,#041a23); }
+
+/* left panel (controls) */
+.left {
+  width: 320px;
+  background: linear-gradient(180deg, var(--zt-panel), var(--zt-panel-2));
+  border-radius: var(--zt-radius);
+  padding: 28px;
+  box-shadow: var(--zt-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.left h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.muted { color: var(--zt-muted); font-size: 13px; }
+
+/* inputs */
+.input {
+  width: 100%;
+  background: #06121a;
+  border: 1px solid rgba(255,255,255,0.02);
+  color: var(--zt-text);
+  padding: 12px 14px;
+  border-radius: 10px;
+  outline: none;
+  box-shadow: inset 0 -4px 8px rgba(0,0,0,0.25);
+  transition: box-shadow .12s, border-color .12s;
+}
+.input:focus { border-color: rgba(0,255,122,0.18); box-shadow: 0 6px 20px rgba(0,255,122,0.03); }
+
+/* buttons */
+.btn {
+  appearance: none;
+  border: 0;
+  background: linear-gradient(90deg, var(--zt-accent), var(--zt-accent-2));
+  color: #02120a;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,255,122,0.09), 0 2px 0 rgba(0,0,0,0.35);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,255,122,0.12); }
+
+.btn-muted {
+  background: transparent;
+  color: var(--zt-text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer;
+}
+
+/* center chat area */
+.center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: var(--zt-radius);
+  /* kept overflow hidden on container, but chat-window should be overflow:auto
+     and messages must have overflow:visible so shards can fly out */
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(10,18,24,0.6), rgba(6,12,16,0.6));
+  padding: 18px;
+  box-shadow: var(--zt-shadow);
+}
+
+/* header row inside center */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.chat-header .muted { font-size: 13px; }
+
+/* messages window */
+.chat-window {
+  background: linear-gradient(180deg, rgba(6,12,16,0.12), rgba(5,9,12,0.04));
+  border-radius: 12px;
+  padding: 18px;
+  min-height: 420px;
+  flex: 1;
+  overflow: auto; /* allow scrolling */
+  border: 1px solid rgba(255,255,255,0.02);
+  position: relative;
+}
+
+/* message bubbles */
+.message {
+  position: relative; /* required for shards */
+  overflow: visible;   /* let shards escape */
+  max-width: 62%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 20px rgba(2,6,8,0.6);
+  font-size: 14px;
+}
+
+/* neon 'enter' animation for newly added messages */
+@keyframes neonIn {
+  0%   { transform: translateY(8px) scale(0.95); opacity: 0; filter: blur(2px); }
+  60%  { transform: translateY(0) scale(1.02); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.message.new { animation: neonIn .18s ease both; }
+
+.message.me {
+  margin-left: auto;
+  background: linear-gradient(180deg, rgba(0,255,122,0.12), rgba(0,219,94,0.06));
+  border: 1px solid rgba(0,255,122,0.06);
+  color: #dfffe9;
+}
+.message.other {
+  margin-right: auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.02);
+  color: var(--zt-text);
+}
+
+/* send row */
+.send-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.send-input {
+  flex: 1;
+  background: #06121a;
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,0.02);
+  color: var(--zt-text);
+}
+.send-row .btn { width: 110px; }
+
+/* small cosmetic */
+.muted.small { font-size: 12px; color: var(--zt-muted); }
+
+/* ---------------- crystal shatter animation ------------------- */
+/* msg inner text sits above shards initially */
+.msg-inner { position: relative; z-index: 3; }
+
+/* shard container overlays message fully */
+.shards {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45));
+  --shard-color-1: rgba(0,255,122,0.95);
+  --shard-color-2: rgba(0,210,90,0.9);
+}
+
+/* basic shard style (triangle) */
+.shard {
+  position: absolute;
+  width: 22%;
+  height: 28%;
+  background: linear-gradient(120deg, var(--shard-color-1), var(--shard-color-2));
+  transform-origin: center;
+  opacity: 0;
+  border-radius: 6px;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  filter: blur(0.2px);
+}
+
+/* initial placement inside the bubble */
+.shard.s0 { left: 12%; top: 8%; transform: rotate(0deg) scale(1); }
+.shard.s1 { left: 60%; top: 6%; transform: rotate(15deg) scale(1); }
+.shard.s2 { left: 18%; top: 40%; transform: rotate(-8deg) scale(1); }
+.shard.s3 { left: 52%; top: 42%; transform: rotate(8deg) scale(1); }
+.shard.s4 { left: 34%; top: 18%; transform: rotate(6deg) scale(1); }
+.shard.s5 { left: 42%; top: 62%; transform: rotate(-12deg) scale(1); }
+
+/* directional multipliers used by keyframe */
+.shard.s0 { --x: -1.0; --y: -0.6; }
+.shard.s1 { --x:  1.0; --y: -0.9; }
+.shard.s2 { --x: -0.8; --y:  0.2; }
+.shard.s3 { --x:  0.9; --y:  0.45; }
+.shard.s4 { --x:  0.0; --y: -1.0; }
+.shard.s5 { --x:  0.45; --y:  1.0; }
+
+/* when expiring: fade inner text and run shard animations */
+.message.expiring .msg-inner {
+  transition: opacity 0.28s ease;
+  opacity: 0.12;
+}
+.message.expiring .shard {
+  opacity: 1;
+  animation: shardFly 1.05s cubic-bezier(.15,.9,.28,1) forwards;
+}
+
+/* staggered delays */
+.message.expiring .shard.s0 { animation-delay: 0s; }
+.message.expiring .shard.s1 { animation-delay: 0.06s; }
+.message.expiring .shard.s2 { animation-delay: 0.12s; }
+.message.expiring .shard.s3 { animation-delay: 0.18s; }
+.message.expiring .shard.s4 { animation-delay: 0.24s; }
+.message.expiring .shard.s5 { animation-delay: 0.30s; }
+
+/* keyframes: shards fly outward using per-shard vars */
+@keyframes shardFly {
+  0% {
+    transform: translate(0,0) rotate(0deg) scale(1);
+    opacity: 1;
+    filter: drop-shadow(0 6px 20px rgba(0,255,122,0.06));
+  }
+  45% { opacity: 1; filter: blur(0.6px); }
+  100% {
+    transform:
+      translate(calc(var(--x) * 160px), calc(var(--y) * -120px))
+      rotate(240deg)
+      scale(0.45);
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+/* subtle scale just before shatter */
+.message.expiring {
+  transform-origin: center;
+  transform: scale(0.995);
+  transition: transform 0.12s ease, opacity 1.05s linear;
+  opacity: 0.98;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .message.new { animation: none !important; }
+  .message.expiring .shard { animation: none !important; opacity: 0 !important; }
+}
+
+/* responsive */
+@media (max-width:980px) {
+  .left { display: none; }
+  .sidebar { width: 56px; }
+}
